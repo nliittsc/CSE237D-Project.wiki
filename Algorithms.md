@@ -7,7 +7,7 @@ Beyond reproducing the work of [Chandrasekhar et al.](https://stm.sciencemag.org
 
 #### Hidden Markov Model (tentative)
 
-The Hidden Markov Model (HMM) is a well known blackbox probabilistic generative model for a sequence of time indexed observations: `X[1], X[2], ..., X[T]`, where each `X[t]` represents an observation made at time `t`. The HMM assumes that that there is a discrete set of 'latent' (hidden) states `Z[1],...,Z[T]` occurring at each time step, which directly influence in how the observations `X[1],...,X[T]` are generated. In its simplest form, the HMM is a [1st order Markov model](https://en.wikipedia.org/wiki/Markov_model), in that, conditional on the state `Z[t]`, the observation `X[t]` is conditionally independent from the rest of the time series. That is, if `P(X[1],...,X[T])` is the probability distribution of the observations `X[1],...,X[T]`, and `P(X[t] | X[1],...,X[t-1])` is the probability we observe `X[t]` at time `t`, given the previous observations, then this depedendency vanishes given `Z[t]`: 
+The Hidden Markov Model (HMM)[1] is a well known blackbox probabilistic generative model for a sequence of time indexed observations: `X[1], X[2], ..., X[T]`, where each `X[t]` represents an observation made at time `t`. The HMM assumes that that there is a discrete set of 'latent' (hidden) states `Z[1],...,Z[T]` occurring at each time step, which directly influence in how the observations `X[1],...,X[T]` are generated. In its simplest form, the HMM is a [1st order Markov model](https://en.wikipedia.org/wiki/Markov_model), in that, conditional on the state `Z[t]`, the observation `X[t]` is conditionally independent from the rest of the time series. That is, if `P(X[1],...,X[T])` is the probability distribution of the observations `X[1],...,X[T]`, and `P(X[t] | X[1],...,X[t-1])` is the probability we observe `X[t]` at time `t`, given the previous observations, then this depedendency vanishes given `Z[t]`: 
 
 * I.e., we have `P(X[t]| Z[t], X[1],...,X[t]) = P(X[t] | Z[t])`
 
@@ -37,3 +37,5 @@ This calculation can be made precise in the sense that it is well supported by t
 
 
 ### References
+
+[1] Kevin P. Murphy. 2012. Machine Learning: A Probabilistic Perspective. The MIT Press.
